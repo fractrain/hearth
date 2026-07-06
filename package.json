@@ -1,0 +1,35 @@
+{
+  "name": "hearth",
+  "version": "1.0.0",
+  "description": "Hearth — an AI game master that never forgets. Built on the BTL Runtime.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "express": "^4.21.0",
+    "satori": "^0.26.0",
+    "sharp": "^0.35.3"
+  },
+  "emblem_build": {
+    "tables": [
+      {
+        "name": "hearth_turns",
+        "schema": "CREATE TABLE IF NOT EXISTS hearth_turns (id INTEGER PRIMARY KEY AUTOINCREMENT, session TEXT DEFAULT 'default', role TEXT NOT NULL, content TEXT NOT NULL, retrieval TEXT, created_at TEXT DEFAULT (datetime('now')))"
+      },
+      {
+        "name": "hearth_world",
+        "schema": "CREATE TABLE IF NOT EXISTS hearth_world (id INTEGER PRIMARY KEY AUTOINCREMENT, session TEXT DEFAULT 'default', name TEXT NOT NULL, kind TEXT DEFAULT 'lore', detail TEXT, status TEXT DEFAULT 'active', pinned INTEGER DEFAULT 0, importance REAL DEFAULT 0.6, source_turn_id INTEGER, created_at TEXT DEFAULT (datetime('now')), updated_at TEXT DEFAULT (datetime('now')))"
+      },
+      {
+        "name": "hearth_ledger",
+        "schema": "CREATE TABLE IF NOT EXISTS hearth_ledger (id INTEGER PRIMARY KEY AUTOINCREMENT, session TEXT DEFAULT 'default', turn_id INTEGER, turn_no INTEGER, naive_tokens INTEGER DEFAULT 0, btl_tokens INTEGER DEFAULT 0, tokens_saved INTEGER DEFAULT 0, cost_naive REAL DEFAULT 0, cost_btl REAL DEFAULT 0, naive_context INTEGER DEFAULT 0, btl_context INTEGER DEFAULT 0, breakdown TEXT, created_at TEXT DEFAULT (datetime('now')))"
+      },
+      {
+        "name": "hearth_quest",
+        "schema": "CREATE TABLE IF NOT EXISTS hearth_quest (session TEXT PRIMARY KEY, goal TEXT, status TEXT DEFAULT 'playing', objectives TEXT, inventory TEXT, scene TEXT, victory_image TEXT, updated_at TEXT DEFAULT (datetime('now')))"
+      }
+    ]
+  }
+}
